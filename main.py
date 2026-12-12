@@ -1,18 +1,19 @@
 import os
 
-TIP = (
-    "Tip: water your plants weekly; the one from March has stopped "
-    "pretending, and the others are taking notes."
+LINE = (
+    "Tip: buy the good trash bags; when one tears on the stairs "
+    "at 11 p.m., one chore becomes a documentary about your choices."
 )
 
 
 def main():
-    assert 1 <= len(TIP) <= 160, "tip outside the 1-160 character gate"
-    assert len(TIP.split()) <= 25, "tip over the 25 word cap"
+    assert 1 <= len(LINE) <= 160, "gate: 1-160 chars"
+    assert len(LINE.split()) <= 25, "gate: max 25 words"
+    assert "\n" not in LINE and "  " not in LINE
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TIP + "\n")
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
