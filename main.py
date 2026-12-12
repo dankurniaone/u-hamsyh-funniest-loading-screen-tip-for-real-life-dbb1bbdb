@@ -1,23 +1,19 @@
-#!/usr/bin/env python3
-"""Funniest Loading Screen Tip for Real Life — round 3 entry."""
-
 import os
 
-LINE = (
-    "Tip: your freezer holds three identical mystery soups; "
-    "defrosting one is a boss fight with no save point."
+TIP = (
+    "Tip: the junk drawer holds 14 dead batteries; one of them is lying, "
+    "and it knows you will test all fourteen."
 )
 
 
-def main() -> None:
-    # Gate guard: one sentence, 1-160 chars, at most 25 words, no double spaces.
-    assert 1 <= len(LINE) <= 160, "line outside the 1-160 char gate"
-    assert len(LINE.split()) <= 25, "line over the 25-word cap"
-    assert "\n" not in LINE and "  " not in LINE, "line must be one clean sentence"
+def main():
+    assert 1 <= len(TIP) <= 160, "tip outside the 1-160 character gate"
+    assert len(TIP.split()) <= 25, "tip over the 25 word cap"
+    assert "\n" not in TIP and "  " not in TIP, "tip must stay one clean line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(TIP)
 
 
 if __name__ == "__main__":
